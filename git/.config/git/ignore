@@ -1,6 +1,7 @@
 .DS_Store
 .claude/settings.local.json
 .claude/worktrees/
+.mcp.json
 .nfs*
 /.bundle/
 /.env
