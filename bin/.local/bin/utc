@@ -1,0 +1,45 @@
+#!/usr/bin/env python
+
+import argparse
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+TZ_ALIASES = {
+    "est": "America/New_York",
+    "edt": "America/New_York",
+    "cst": "America/Chicago",
+    "cdt": "America/Chicago",
+    "mst": "America/Denver",
+    "mdt": "America/Denver",
+    "pst": "America/Los_Angeles",
+    "pdt": "America/Los_Angeles",
+}
+
+parser = argparse.ArgumentParser(description="Converts a UTC time to local time")
+parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
+parser.add_argument("-t", "--tz", help="Time zone [default: local]")
+parser.add_argument("date", help="Date component")
+parser.add_argument("time", help="Time component")
+
+args = parser.parse_args()
+
+date_str = f"{args.date} {args.time}"
+
+fmt = "%Y-%m-%d %H:%M"
+if args.time.count(":") == 2:
+    fmt = "%Y-%m-%d %H:%M:%S"
+
+naive_dt = datetime.strptime(date_str, fmt)
+utc_dt = naive_dt.replace(tzinfo=timezone.utc)
+
+if args.tz:
+    zone_name = TZ_ALIASES.get(args.tz, args.tz)
+    tz = ZoneInfo(zone_name)
+    local_dt = utc_dt.astimezone(tz)
+else:
+    local_dt = utc_dt.astimezone()
+
+if args.verbose:
+    print(utc_dt)
+
+print(local_dt)
