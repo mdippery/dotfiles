@@ -1,0 +1,25 @@
+#!/usr/bin/env python
+
+import argparse
+import sys
+
+import bcrypt
+
+
+parser = argparse.ArgumentParser(
+    description="Hashes a password on stdin using bcrypt"
+)
+parser.add_argument(
+    "-P",
+    "--print",
+    action="store_true",
+    help="Print the original password on stdout",
+)
+args = parser.parse_args()
+
+password = sys.stdin.read().strip()
+hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+
+if args.print:
+    print(password)
+print(hashed.decode())
