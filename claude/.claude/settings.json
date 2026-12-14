@@ -78,6 +78,9 @@
       "Zzzzzzzzzzzzzzzz"
     ]
   },
+  "autoUpdatesChannel": "stable",
   "theme": "dark",
-  "autoUpdatesChannel": "stable"
+  "enabledPlugins": {
+    "swift-lsp@claude-plugins-official": true
+  }
 }
