@@ -29,7 +29,6 @@ alias ll='ls -lh'
 alias ls='ls -FG'
 alias lynx='lynx -accept_all_cookies'
 alias markdown='python -m markdown'
-alias md='open -a /Applications/Byword.app'
 alias mkdir='mkdir -p'
 alias mongod="mongod -f ${BREW_PREFIX}/etc/mongod.conf"
 alias nth-line='grab-line'
