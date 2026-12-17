@@ -1,6 +1,6 @@
 alias binld='blib'
-alias dec='otool -tvV -use-color'
-alias dis='dec'
+alias dec='otool -tvV -use-color'   # (dec)ompile
+alias dis='dec'                     # (dis)assemble
 alias linux-sh='docker run --rm -it ubuntu:xenial'
 alias lsusb='system_profiler SPUSBDataType'
 alias pbc='tr -d "\n" | pbcopy'
